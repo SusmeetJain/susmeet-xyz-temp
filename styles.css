@@ -1,0 +1,392 @@
+/* CSS Custom Properties for Color Palette */
+:root {
+    /* Base Colors - representing the zero point */
+    --color-off-white: #F8F8F6;
+    --color-soft-gray: #E8E6E1;
+    --color-deep-charcoal: #2C2C2A;
+    
+    /* Accent Colors - emerging gradually */
+    --color-copper: #8C8273;
+    --color-forest-green: #66706A;
+    --color-golden-yellow: #A99B84;
+    --color-terracotta: #A67B5B;
+    
+    /* Typography */
+    --font-primary: 'Inter', sans-serif;
+    --font-secondary: 'Lora', serif;
+    
+    /* Spacing based on musical proportions */
+    --spacing-unit: 1rem;
+    --spacing-golden: 1.618rem;
+    --spacing-fifth: 1.25rem;
+}
+
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    overflow: hidden; /* Critical: no scrolling allowed */
+}
+
+body {
+    font-family: var(--font-primary);
+    background: linear-gradient(135deg, var(--color-off-white) 0%, var(--color-soft-gray) 100%);
+    color: var(--color-deep-charcoal);
+    line-height: 1.6;
+    letter-spacing: 0.02em;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Container - Single Viewport Layout */
+.container {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Main Content */
+.main-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+}
+
+/* Balance Point - Central Zero Element */
+.balance-point {
+    position: relative;
+    margin-bottom: 3rem;
+    cursor: pointer;
+}
+
+.zero-circle {
+    width: 120px;
+    height: 120px;
+    border: 2px solid var(--color-deep-charcoal);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.zero-circle::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: radial-gradient(circle, var(--color-copper) 0%, transparent 70%);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    opacity: 0;
+}
+
+.zero-circle:hover::before {
+    width: 200px;
+    height: 200px;
+    opacity: 0.1;
+}
+
+.zero-circle:hover {
+    border-color: var(--color-copper);
+    transform: scale(1.1);
+    box-shadow: 0 0 30px rgba(176, 133, 96, 0.3);
+}
+
+.zero-text {
+    font-family: var(--font-secondary);
+    font-size: 3rem;
+    font-weight: 400;
+    color: var(--color-deep-charcoal);
+    transition: all 0.3s ease;
+}
+
+.zero-circle:hover .zero-text {
+    color: var(--color-copper);
+    transform: scale(1.1);
+}
+
+/* Resonance Rings */
+.resonance-rings {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 200px;
+    height: 200px;
+    pointer-events: none;
+}
+
+.resonance-rings::before,
+.resonance-rings::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border: 1px solid var(--color-forest-green);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0.3;
+    animation: pulse 4s ease-in-out infinite;
+}
+
+.resonance-rings::before {
+    width: 160px;
+    height: 160px;
+    animation-delay: 0s;
+}
+
+.resonance-rings::after {
+    width: 200px;
+    height: 200px;
+    animation-delay: 2s;
+    border-color: var(--color-golden-yellow);
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 0.1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+    50% {
+        opacity: 0.4;
+        transform: translate(-50%, -50%) scale(1.1);
+    }
+}
+
+/* Transition Message */
+.transition-message {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.main-title {
+    font-family: var(--font-secondary);
+    font-size: 2.5rem;
+    font-weight: 400;
+    color: var(--color-deep-charcoal);
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.1em;
+    transition: all 0.3s ease;
+    opacity: 0;
+    animation: fadeInUp 1s ease-out 0.5s forwards;
+}
+
+.subtitle {
+    font-family: var(--font-primary);
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--color-deep-charcoal);
+    opacity: 0.7;
+    letter-spacing: 0.05em;
+    transition: all 0.3s ease;
+    opacity: 0;
+    animation: fadeInUp 1s ease-out 1s forwards;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Interactive Elements */
+.interactive-elements {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    transition: transform 0.3s ease-out;
+    will-change: transform;
+}
+
+.element {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--color-deep-charcoal);
+    opacity: 0.3;
+    pointer-events: auto;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    animation: float 6s ease-in-out infinite;
+}
+
+.element:hover {
+    opacity: 0.8;
+    transform: scale(1.5);
+    background: var(--color-copper);
+    box-shadow: 0 0 20px rgba(176, 133, 96, 0.5);
+}
+
+.element-1 {
+    top: 20%;
+    left: 15%;
+    animation-delay: 0s;
+}
+
+.element-2 {
+    top: 30%;
+    right: 20%;
+    animation-delay: 1s;
+}
+
+.element-3 {
+    bottom: 25%;
+    left: 25%;
+    animation-delay: 2s;
+}
+
+.element-4 {
+    bottom: 35%;
+    right: 15%;
+    animation-delay: 3s;
+}
+
+.element-5 {
+    top: 50%;
+    right: 10%;
+    animation-delay: 4s;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Interaction Visualization */
+.interaction-visualization {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.interaction-pulse-circle {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--color-copper) 0%, var(--color-golden-yellow) 45%, transparent 70%);
+    opacity: 0.1;
+    animation: interactionPulse 1.8s ease-out forwards;
+}
+
+@keyframes interactionPulse {
+    0% {
+        transform: scale(0);
+        opacity: 0.3;
+    }
+    100% {
+        transform: scale(3);
+        opacity: 0;
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .zero-circle {
+        width: 80px;
+        height: 80px;
+    }
+    
+    .zero-text {
+        font-size: 2rem;
+    }
+    
+    .main-title {
+        font-size: 2rem;
+    }
+    
+    .subtitle {
+        font-size: 0.875rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .zero-circle {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .zero-text {
+        font-size: 1.5rem;
+    }
+    
+    .main-title {
+        font-size: 1.5rem;
+    }
+    
+    .element {
+        width: 15px;
+        height: 15px;
+    }
+}
+
+/* Accessibility - Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    
+    .resonance-rings::before,
+    .resonance-rings::after {
+        animation: none;
+    }
+    
+    .element {
+        animation: none;
+    }
+}
+
+/* Focus States for Accessibility */
+.element:focus-visible,
+.balance-point:focus-visible {
+    outline: 2px solid var(--color-copper);
+    outline-offset: 2px;
+}
+
+/* Loading State */
+.container.loading {
+    opacity: 0;
+    transition: opacity 1s ease-in;
+}
+
+.container.loaded {
+    opacity: 1;
+} 
